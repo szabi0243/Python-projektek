@@ -60,6 +60,19 @@ def draw(win, targets):
         target.draw(win)
 
 
+def get_speed(targets_pressed, elapsed_time):
+    if elapsed_time <= 0:
+        return 0.0
+    return round(targets_pressed / elapsed_time, 1)
+
+
+def get_accuracy(targets_pressed, clicks):
+    # Without any clicks there is nothing to divide by.
+    if clicks == 0:
+        return 0.0
+    return round(targets_pressed / clicks * 100, 1)
+
+
 def format_time(secs):
     milli = math.floor(int(secs * 1000 % 1000 ) / 100)
     seconds = int(round(secs % 60, 1))
@@ -71,7 +84,7 @@ def draw_draw_top_bar(win, elapsed_time, targets_pressed, misses):
     pygame.draw.rect(win, "grey", (0, 0, width, TOP_BAR_HEIGHT))
     time_label = LABEL_FONT.render(f"Time: {format_time(elapsed_time)}", 1, "blue")
 
-    speed = round(targets_pressed / elapsed_time, 1)
+    speed = get_speed(targets_pressed, elapsed_time)
     speed_label = LABEL_FONT.render(f"Speed: {speed} t/s", 1, "blue")
 
     hits_label = LABEL_FONT.render(f"Hits: {targets_pressed}", 1, "blue")
@@ -87,12 +100,12 @@ def end_screen(win, elapsed_time, targets_pressed, clicks):
     win.fill(BG_COLOR)
     time_label = LABEL_FONT.render(f"Time: {format_time(elapsed_time)}", 1, "blue")
 
-    speed = round(targets_pressed / elapsed_time, 1)
+    speed = get_speed(targets_pressed, elapsed_time)
     speed_label = LABEL_FONT.render(f"Speed: {speed} t/s", 1, "blue")
 
     hits_label = LABEL_FONT.render(f"Hits: {targets_pressed}", 1, "blue")
 
-    accuracy = round(targets_pressed / clicks * 100, 1)
+    accuracy = get_accuracy(targets_pressed, clicks)
     accuracy_label = LABEL_FONT.render(f"Accuracy: {accuracy}%", 1, "blue")
 
     win.blit(time_label, (get_middle(time_label), 100))
@@ -163,6 +176,7 @@ def main():
 
         if misses >= LIVES:
             end_screen(win, elapsed_time, targets_pressed, clicks)
+            break
 
         draw(win, targets)
         draw_draw_top_bar(win, elapsed_time, targets_pressed, misses)
