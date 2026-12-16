@@ -1,33 +1,35 @@
+import math
+
+
 def show_balance(balance):
     print(f"Your balance is: $ {balance:.2f}")
 
-def deposit():
-    amount = float(input("Please enter the amount to deposit: "))
+def get_amount(prompt):
+    # Returns a positive number, or 0 if the input is not valid.
+    try:
+        amount = float(input(prompt))
+    except ValueError:
+        print("Invalid amount, please enter a number!")
+        return 0
 
-    if amount <= 0:
+    if not math.isfinite(amount) or amount <= 0:
         print("Invalid amount, please try again!")
         return 0
-    else:
-        return amount
+
+    return amount
+
+def deposit():
+    return get_amount("Please enter the amount to deposit: ")
 
 def withdraw(balance):
-    amount = float(input("Please enter the amount to withdraw: "))
+    amount = get_amount("Please enter the amount to withdraw: ")
 
     if amount > balance:
         print("Insufficient funds!")
-    elif amount <= 0:
-        print("Invalid amount, please try again!")
         return 0
-    else:
-        return amount
-    if amount <= 0:
-        print("Invalid amount, please try again!")
-        return 0
-    elif amount > balance:
-        print("Insufficient funds!")
-        return 0
-    else:
-        return amount
+
+    return amount
+
 def main():
 
     balance = 0
