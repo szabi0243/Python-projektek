@@ -1,5 +1,3 @@
-import math
-import pygame
 import tkinter as tk
 
 calculation = ""
@@ -70,5 +68,3 @@ btn_equals = tk.Button(root,text="=",command=evaluate_calculation, width=11, fon
 btn_equals.grid(row=6, column=3, columnspan=2)
 
 root.mainloop()
-
-
